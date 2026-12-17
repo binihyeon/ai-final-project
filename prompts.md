@@ -2,7 +2,7 @@
 
 - **학번 · 이름**: 2026101034 이현빈
 - **고른 데이터**: 배달주문 (`data/배달주문.csv`, 105행)
-- **쓴 AI 도구**: Claude (claude.ai, GitHub 연결) · Claude Code (데스크톱 앱, feat 구간과 문서 마무리)
+- **쓴 AI 도구**: Claude · Claude Code, VS code, Github
 
 ---
 
