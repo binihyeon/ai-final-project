@@ -9,7 +9,9 @@ import os
 import pytest
 
 import config
-from main import 읽기, 정제
+import csv
+
+from main import 읽기, 정제, 묶기, 내보내기
 
 설정 = config.DOMAINS["배달주문"]
 여기 = os.path.dirname(os.path.abspath(__file__))
@@ -82,3 +84,20 @@ def test_실제_데이터는_88행_2536286원이다():
     assert len(남김) == 88
     assert 버림 == {"수치가 비어 있음": 4, "숫자가 아님": 0, "범위 밖": 0, "중복": 13}
     assert sum(값 for _, _, 값 in 남김) == 2536286
+
+
+# 7. feat ④ — 내보낸 CSV 는 합계가 큰 순서이고, 화면에 찍힌 숫자와 같다
+def test_내보낸_CSV는_합계_순서이고_숫자가_같다(tmp_path):
+    남김 = [("2026-03-02", "치킨", 20000),
+           ("2026-03-03", "피자", 30000),
+           ("2026-03-04", "치킨", 15000)]
+    경로 = tmp_path / "결과" / "요약.csv"        # 없는 폴더도 만들어야 한다
+    내보내기(묶기(남김), str(경로), "음식종류")
+
+    with open(경로, encoding="utf-8-sig", newline="") as f:
+        줄들 = list(csv.reader(f))
+    assert 줄들 == [
+        ["음식종류", "합계", "건수", "최댓값"],
+        ["치킨", "35000", "2", "20000"],
+        ["피자", "30000", "1", "30000"],
+    ]
